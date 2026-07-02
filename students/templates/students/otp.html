@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MFA Verification</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .box {
+            background: white;
+            width: 380px;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 12px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 15px 0;
+        }
+        button {
+            width: 95%;
+            background: #2c3e50;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+        }
+        .note {
+            color: #777;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>Multi-Factor Authentication</h2>
+        <p>Please enter the OTP code to continue.</p>
+
+        <form method="post">
+            {% csrf_token %}
+            <input type="text" name="otp" placeholder="Enter OTP code" required>
+            <button type="submit">Verify OTP</button>
+        </form>
+
+        <p class="note">Demo OTP: 123456</p>
+    </div>
+</body>
+</html>

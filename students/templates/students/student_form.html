@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Student</title>
+</head>
+<body>
+
+{% if student %}
+<h2>Edit Student</h2>
+{% else %}
+<h2>Add New Student</h2>
+{% endif %}
+
+<form method="post">
+    {% csrf_token %}
+
+    <p>
+    <label>Student ID</label><br>
+    <input type="text" name="student_id" value="{{ student.student_id }}" required>
+</p>
+
+<p>
+    <label>Full Name</label><br>
+    <input type="text" name="full_name" value="{{ student.full_name }}" required>
+</p>
+
+<p>
+    <label>Email</label><br>
+    <input type="email" name="email" value="{{ student.email }}" required>
+</p>
+
+<p>
+    <label>Phone</label><br>
+    <input type="text" name="phone" value="{{ student.phone }}" required>
+</p>
+
+<p>
+    <label>Program</label><br>
+    <input type="text" name="program" value="{{ student.program }}" required>
+</p>
+
+    <button type="submit">Save Student</button>
+
+</form>
+
+<br>
+
+<a href="/students/">Back to Student List</a>
+
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard - Secure Student Management System</title>
+
+    <style>
+        body{
+            margin:0;
+            font-family:Arial, Helvetica, sans-serif;
+            background:#eef2f7;
+        }
+
+        .navbar{
+            background:#2c3e50;
+            color:white;
+            padding:20px;
+            font-size:24px;
+            font-weight:bold;
+        }
+
+        .container{
+            width:90%;
+            margin:40px auto;
+        }
+
+        .card{
+            background:white;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0 0 12px rgba(0,0,0,.15);
+            margin-bottom:25px;
+        }
+
+        .btn{
+            display:inline-block;
+            padding:12px 22px;
+            background:#2c3e50;
+            color:white;
+            text-decoration:none;
+            border-radius:6px;
+            margin-right:10px;
+        }
+
+        .logout{
+            background:#c0392b;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+    Secure Student Management System
+</div>
+
+<div class="container">
+
+    <div class="card">
+
+        <h2>Administrator Dashboard</h2>
+
+        <p>
+            Welcome to the Secure Student Management System.
+        </p>
+
+        <p>
+            This dashboard is protected using authentication,
+            session management and CSRF protection.
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <h3>Student Management</h3>
+
+        <a href="/students/" class="btn">Manage Students</a>
+        <a href="/audit-logs/" class="button">
+    Audit Log
+</a>
+<a href="/logout/" class="button">
+    Logout
+</a>
+
+        <a href="/" class="btn logout">Logout</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

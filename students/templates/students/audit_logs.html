@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Audit Log</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            background:#f4f6f9;
+            margin:40px;
+        }
+
+        h2{
+            color:#2c3e50;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:white;
+        }
+
+        th,td{
+            border:1px solid #ccc;
+            padding:10px;
+            text-align:left;
+        }
+
+        th{
+            background:#2c3e50;
+            color:white;
+        }
+
+        tr:nth-child(even){
+            background:#f2f2f2;
+        }
+
+        .button{
+            display:inline-block;
+            padding:10px 20px;
+            background:#2c3e50;
+            color:white;
+            text-decoration:none;
+            border-radius:5px;
+            margin-bottom:20px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<h2>Audit Log</h2>
+
+<a href="/dashboard/" class="button">Back to Dashboard</a>
+
+<table>
+
+<tr>
+    <th>Action</th>
+    <th>Details</th>
+    <th>Date & Time</th>
+</tr>
+
+{% for log in logs %}
+
+<tr>
+    <td>{{ log.action }}</td>
+    <td>{{ log.details }}</td>
+    <td>{{ log.timestamp }}</td>
+</tr>
+
+{% empty %}
+
+<tr>
+    <td colspan="3">No audit records found.</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+</html>
